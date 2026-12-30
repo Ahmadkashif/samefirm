@@ -1,0 +1,368 @@
+{
+ "pairs": 353748,
+ "tuning_true_pairs": 166,
+ "test_true_pairs": 193,
+ "test_different_pairs": 8737,
+ "found_as_candidate": 0.9331,
+ "methods": {
+  "samefirm": {
+   "cutoff": 0.492,
+   "right": 157,
+   "wrong": 3,
+   "unsettled": 37,
+   "all_true": 193,
+   "precision": 0.9812,
+   "precision_interval": [
+    0.9463,
+    0.9936
+   ],
+   "recall": 0.8135,
+   "recall_interval": [
+    0.7526,
+    0.8621
+   ]
+  },
+  "similar spelling after romanising, same country": {
+   "cutoff": 0.9545,
+   "right": 145,
+   "wrong": 4,
+   "unsettled": 42,
+   "all_true": 193,
+   "precision": 0.9732,
+   "precision_interval": [
+    0.933,
+    0.9895
+   ],
+   "recall": 0.7513,
+   "recall_interval": [
+    0.6858,
+    0.807
+   ]
+  },
+  "similar spelling, same country": {
+   "cutoff": 0.96,
+   "right": 130,
+   "wrong": 3,
+   "unsettled": 36,
+   "all_true": 193,
+   "precision": 0.9774,
+   "precision_interval": [
+    0.9358,
+    0.9923
+   ],
+   "recall": 0.6736,
+   "recall_interval": [
+    0.6046,
+    0.7358
+   ]
+  },
+  "exact name, same country": {
+   "right": 129,
+   "wrong": 3,
+   "unsettled": 32,
+   "all_true": 193,
+   "precision": 0.9773,
+   "precision_interval": [
+    0.9353,
+    0.9922
+   ],
+   "recall": 0.6684,
+   "recall_interval": [
+    0.5993,
+    0.731
+   ]
+  },
+  "samefirm, likely or check": {
+   "right": 180,
+   "wrong": 162,
+   "unsettled": 500,
+   "all_true": 193,
+   "precision": 0.5263,
+   "precision_interval": [
+    0.4734,
+    0.5786
+   ],
+   "recall": 0.9326,
+   "recall_interval": [
+    0.8882,
+    0.9602
+   ]
+  }
+ },
+ "extra_right_links_interval": {
+  "similar spelling after romanising, same country": [
+   5,
+   20
+  ],
+  "exact name, same country": [
+   18,
+   38
+  ]
+ },
+ "by_script": {
+  "Arabic or Hebrew": {
+   "samefirm": {
+    "right": 2,
+    "wrong": 0,
+    "unsettled": 8,
+    "all_true": 2,
+    "precision": 1.0,
+    "precision_interval": [
+     0.3424,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_interval": [
+     0.3424,
+     1.0
+    ]
+   },
+   "similar spelling after romanising, same country": {
+    "right": 2,
+    "wrong": 0,
+    "unsettled": 8,
+    "all_true": 2,
+    "precision": 1.0,
+    "precision_interval": [
+     0.3424,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_interval": [
+     0.3424,
+     1.0
+    ]
+   },
+   "similar spelling, same country": {
+    "right": 1,
+    "wrong": 0,
+    "unsettled": 7,
+    "all_true": 2,
+    "precision": 1.0,
+    "precision_interval": [
+     0.2065,
+     1.0
+    ],
+    "recall": 0.5,
+    "recall_interval": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "exact name, same country": {
+    "right": 1,
+    "wrong": 0,
+    "unsettled": 7,
+    "all_true": 2,
+    "precision": 1.0,
+    "precision_interval": [
+     0.2065,
+     1.0
+    ],
+    "recall": 0.5,
+    "recall_interval": [
+     0.0945,
+     0.9055
+    ]
+   }
+  },
+  "Chinese, Japanese or Korean": {
+   "samefirm": {
+    "right": 3,
+    "wrong": 0,
+    "unsettled": 1,
+    "all_true": 13,
+    "precision": 1.0,
+    "precision_interval": [
+     0.4385,
+     1.0
+    ],
+    "recall": 0.2308,
+    "recall_interval": [
+     0.0818,
+     0.5026
+    ]
+   },
+   "similar spelling after romanising, same country": {
+    "right": 3,
+    "wrong": 0,
+    "unsettled": 0,
+    "all_true": 13,
+    "precision": 1.0,
+    "precision_interval": [
+     0.4385,
+     1.0
+    ],
+    "recall": 0.2308,
+    "recall_interval": [
+     0.0818,
+     0.5026
+    ]
+   },
+   "similar spelling, same country": {
+    "right": 3,
+    "wrong": 0,
+    "unsettled": 0,
+    "all_true": 13,
+    "precision": 1.0,
+    "precision_interval": [
+     0.4385,
+     1.0
+    ],
+    "recall": 0.2308,
+    "recall_interval": [
+     0.0818,
+     0.5026
+    ]
+   },
+   "exact name, same country": {
+    "right": 3,
+    "wrong": 0,
+    "unsettled": 0,
+    "all_true": 13,
+    "precision": 1.0,
+    "precision_interval": [
+     0.4385,
+     1.0
+    ],
+    "recall": 0.2308,
+    "recall_interval": [
+     0.0818,
+     0.5026
+    ]
+   }
+  },
+  "Cyrillic": {
+   "samefirm": {
+    "right": 98,
+    "wrong": 2,
+    "unsettled": 2,
+    "all_true": 117,
+    "precision": 0.98,
+    "precision_interval": [
+     0.93,
+     0.9945
+    ],
+    "recall": 0.8376,
+    "recall_interval": [
+     0.7602,
+     0.8935
+    ]
+   },
+   "similar spelling after romanising, same country": {
+    "right": 87,
+    "wrong": 1,
+    "unsettled": 1,
+    "all_true": 117,
+    "precision": 0.9886,
+    "precision_interval": [
+     0.9384,
+     0.998
+    ],
+    "recall": 0.7436,
+    "recall_interval": [
+     0.6576,
+     0.8141
+    ]
+   },
+   "similar spelling, same country": {
+    "right": 78,
+    "wrong": 0,
+    "unsettled": 1,
+    "all_true": 117,
+    "precision": 1.0,
+    "precision_interval": [
+     0.9531,
+     1.0
+    ],
+    "recall": 0.6667,
+    "recall_interval": [
+     0.5772,
+     0.7456
+    ]
+   },
+   "exact name, same country": {
+    "right": 77,
+    "wrong": 0,
+    "unsettled": 1,
+    "all_true": 117,
+    "precision": 1.0,
+    "precision_interval": [
+     0.9525,
+     1.0
+    ],
+    "recall": 0.6581,
+    "recall_interval": [
+     0.5684,
+     0.7378
+    ]
+   }
+  },
+  "Latin": {
+   "samefirm": {
+    "right": 54,
+    "wrong": 1,
+    "unsettled": 26,
+    "all_true": 61,
+    "precision": 0.9818,
+    "precision_interval": [
+     0.9039,
+     0.9968
+    ],
+    "recall": 0.8852,
+    "recall_interval": [
+     0.7816,
+     0.9433
+    ]
+   },
+   "similar spelling after romanising, same country": {
+    "right": 53,
+    "wrong": 3,
+    "unsettled": 33,
+    "all_true": 61,
+    "precision": 0.9464,
+    "precision_interval": [
+     0.8539,
+     0.9816
+    ],
+    "recall": 0.8689,
+    "recall_interval": [
+     0.762,
+     0.932
+    ]
+   },
+   "similar spelling, same country": {
+    "right": 48,
+    "wrong": 3,
+    "unsettled": 28,
+    "all_true": 61,
+    "precision": 0.9412,
+    "precision_interval": [
+     0.8408,
+     0.9798
+    ],
+    "recall": 0.7869,
+    "recall_interval": [
+     0.6688,
+     0.871
+    ]
+   },
+   "exact name, same country": {
+    "right": 48,
+    "wrong": 3,
+    "unsettled": 24,
+    "all_true": 61,
+    "precision": 0.9412,
+    "precision_interval": [
+     0.8408,
+     0.9798
+    ],
+    "recall": 0.7869,
+    "recall_interval": [
+     0.6688,
+     0.871
+    ]
+   }
+  }
+ }
+}

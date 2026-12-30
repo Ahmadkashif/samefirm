@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>samefirm: is it the same company?</title>
+<style>
+:root{--ink:#1d1a2b;--soft:#625d75;--line:#dcd8e6;--bg:#fff;--tint:#f4f2f9;--for:#4b3fa7;--against:#b4461f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3","Noto Sans","Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 56px}
+h1{font:600 clamp(30px,5.4vw,52px)/1.08 "Source Serif 4","Noto Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+h2{font:600 24px/1.2 "Source Serif 4","Noto Serif",Georgia,serif;margin:44px 0 6px}
+p{margin:0;max-width:68ch}.soft{color:var(--soft)}
+.case{display:grid;grid-template-columns:270px 1fr;margin-top:22px;border:1px solid var(--line)}
+.list{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.list button{font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;cursor:pointer;min-height:44px}
+.list button[aria-current=true]{background:var(--tint);box-shadow:inset 4px 0 var(--for)}
+.list small{display:block;color:var(--soft)}
+button:focus-visible{outline:3px solid var(--for);outline-offset:-3px}
+.view{padding:22px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair div{min-width:0}
+.pair strong{display:block;font:600 clamp(19px,2.5vw,26px)/1.25 "Source Serif 4","Noto Serif",Georgia,serif;overflow-wrap:anywhere}
+.pair em{display:block;font-style:normal;color:var(--for);margin:6px 0;overflow-wrap:anywhere}
+.ev{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.ev td{border-top:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+.ev td:first-child{width:92px;color:var(--soft)}.ev td:last-child{width:190px;padding-right:0}
+.pt{display:flex;align-items:center;height:22px;font-size:13px;font-variant-numeric:tabular-nums}
+.pt i{height:10px;border-radius:0 4px 4px 0;background:var(--for);margin-right:6px}.pt i.no{background:var(--against)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.act button{font:inherit;padding:9px 16px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;min-height:44px}
+.act button[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{display:grid;gap:14px;margin-top:20px}
+.r{display:grid;grid-template-columns:250px 1fr 172px;gap:4px 16px;align-items:center;font-size:15px}
+.r .b{display:flex;gap:2px;height:16px;background:var(--tint)}.r .b i{background:var(--for);border-radius:0 4px 4px 0}.r .b i.no{background:var(--against)}
+.r span:last-child{font-variant-numeric:tabular-nums}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px;color:var(--soft)}.key i{display:inline-block;width:14px;height:10px;margin-right:6px;background:var(--for)}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:720px){main{padding:26px 14px}.case{grid-template-columns:1fr}.list{border-right:0;flex-direction:row;overflow-x:auto}.list button{min-width:185px;border-right:1px solid var(--line)}.list button[aria-current=true]{box-shadow:inset 0 4px var(--for)}.view{padding:16px 14px}.pair{grid-template-columns:1fr;gap:14px}.pair div+div{border-top:1px dashed var(--line);padding-top:14px}.ev td:first-child{width:70px}.ev td:last-child{width:104px}.r{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Северный Ветер is Severny Veter</h1>
+<p class="soft">One company can sit in two registries under two alphabets, two legal-form names and no shared number. samefirm writes both names the same way, weighs what agrees and what does not, and leaves the decision to a person.</p>
+<h2>Two small registries</h2>
+<p class="soft">These companies are made up. Pick a pair, read the evidence, then decide.</p>
+<div class="case"><div class="list" id="list"></div><div class="view" id="view" aria-live="polite"></div></div>
+<p class="soft" id="alone" style="margin-top:12px;font-size:15px"></p>
+<h2>How it does on real records</h2>
+<p class="soft" id="how"></p>
+<div class="key"><span><i></i>Right links</span><span><i style="background:var(--against)"></i>Wrong links</span></div>
+<div class="res" id="res"></div>
+<footer>Study data: US Treasury (OFAC) sanctions list and the GLEIF company list. No real company is shown here. A proposed link is a lead to check, not a finding, and not legal or compliance advice.</footer>
+</main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label={"same number":"Same number","likely same":"Likely the same","check":"Check","different number":"Different number"};
+const group={name:["name","exact","rarity"],form:["form_same","form_conflict"],country:["country_same","country_conflict"],city:["city_same","city_conflict"],postcode:["postcode_same"],street:["street"]};
+let at=Math.max(0,D.rows.findIndex(r=>r.a=="A1"));const said={};
+function list(){$("list").innerHTML=D.rows.map((r,i)=>`<button data-i="${i}" aria-current="${i==at}">${label[r.answer]}<small>${r.a} and ${r.b}${said[i]?" · you said "+said[i]:""}</small></button>`).join("")}
+function card(id){const f=D.firms[id];return `<div><span class="soft">Registry ${id[0]}, ${id}</span><strong>${esc(f.names[0])}</strong><em>${esc(f.latin[0])}</em><span class="soft">${esc(f.place)}${f.number?"<br>Number "+esc(f.number):""}</span></div>`}
+function view(){const r=D.rows[at],most=Math.max(...Object.entries(group).map(([k,g])=>Math.abs(g.reduce((s,f)=>s+(r.points[f]||0),0))),1);
+$("view").innerHTML=`<div class="pair">${card(r.a)}${card(r.b)}</div><table class="ev">`+Object.entries(r.evidence).map(([k,v])=>{let c="";if(k=="number")c=r.answer=="different number"?"Rules the link out":"Settles it";else{const p=(group[k]||[]).reduce((s,f)=>s+(r.points[f]||0),0);c=`<span class="pt"><i class="${p<0?"no":""}" style="width:${Math.max(3,60*Math.abs(p)/most)}%"></i>${p<0?"":"+"}${p.toFixed(1)}</span>`}return `<tr><td>${k}<td>${esc(v)}<td>${c}`}).join("")+`</table><div class="act"><button data-s="same" aria-pressed="${said[at]=="same"}">Same firm</button><button data-s="not the same" aria-pressed="${said[at]=="not the same"}">Not the same</button><span class="soft">Score ${r.score.toFixed(2)} without numbers</span></div>`}
+$("list").onclick=e=>{const b=e.target.closest("button");if(b){at=+b.dataset.i;list();view()}};
+$("view").onclick=e=>{const b=e.target.closest("button");if(b){said[at]=b.dataset.s;list();view()}};
+$("alone").textContent=D.alone.length?`No link proposed for ${D.alone.join(", ")}.`:"";
+const S=D.study,M=Object.entries(S.methods),widest=Math.max(...M.map(([,m])=>m.right+m.wrong),S.test_true_pairs);
+$("how").textContent=`${S.test_true_pairs} pairs in the test half are known to be the same company, because both records carry the same registration number. The matcher did not see the numbers. Unsettled links are ones the numbers can neither confirm nor rule out.`;
+$("res").innerHTML=M.map(([n,m])=>`<div class="r"><span>${n}</span><span class="b"><i style="width:${100*m.right/widest}%"></i><i class="no" style="width:${100*m.wrong/widest}%"></i></span><span>${m.right} right, ${m.wrong} wrong,<br>${m.unsettled} unsettled</span></div>`).join("");
+list();view();
+</script></body></html>
