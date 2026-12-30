@@ -1,0 +1,18 @@
+{
+ "weights": {
+  "name": 3.0366,
+  "exact": 3.6619,
+  "rarity": 3.9878,
+  "form_same": 0.4711,
+  "form_conflict": -0.7489,
+  "country_same": 1.0214,
+  "country_conflict": -1.0214,
+  "city_same": 0.3573,
+  "city_conflict": -0.6265,
+  "postcode_same": 1.9146,
+  "street": 2.0186
+ },
+ "base": -11.5163,
+ "likely": 0.492,
+ "check": 0.0115
+}
